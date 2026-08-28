@@ -47,7 +47,7 @@ jobs:
         run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # OIDC trusted publishing (id-token: write) is preferred; NODE_AUTH_TOKEN
-          # is a fallback so the first publish (before a trusted-publisher entry
-          # exists) can authenticate.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
+          # npm authenticates via OIDC trusted publishing (id-token: write), so no
+          # token is needed. npm matches the trusted-publisher entry's workflow
+          # filename against this file's name exactly — an entry naming anything
+          # but `release.yml` will not match.
