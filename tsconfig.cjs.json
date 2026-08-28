@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    // graphql-codegen loads plugins with `require` when the consuming project is
+    // CommonJS, so ship a CJS build alongside the ESM one. `dist/cjs/package.json`
+    // (written by scripts/postbuild.mjs) marks the output as CommonJS.
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "verbatimModuleSyntax": false,
+    "outDir": "./dist/cjs"
+  }
+}
