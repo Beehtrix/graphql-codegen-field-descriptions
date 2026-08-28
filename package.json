@@ -1,6 +1,6 @@
 {
   "name": "@cubicecho/graphql-codegen-field-descriptions",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "GraphQL Code Generator plugin that emits your SDL field descriptions as a runtime map, so authored docs are available at run time and not just as JSDoc.",
   "keywords": [
     "graphql",
