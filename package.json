@@ -43,7 +43,9 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "llms.txt",
+    "_agents/docs"
   ],
   "publishConfig": {
     "access": "public"
@@ -51,7 +53,9 @@
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
-    "prepack": "npm run build",
+    "llms": "agent-docs llms",
+    "docs:check": "agent-docs check",
+    "prepack": "npm run build && agent-docs llms",
     "typecheck": "tsc --noEmit",
     "typecheck:tests": "tsc -p tsconfig.tests.json",
     "test": "vitest run",
@@ -67,6 +71,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.0",
+    "@cubicecho/agent-docs": "^0.2.1",
     "@graphql-codegen/plugin-helpers": "^5.1.1",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.1",
