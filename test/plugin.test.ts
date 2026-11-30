@@ -89,6 +89,15 @@ describe('plugin', () => {
     expect(run(SCHEMA, { includeInterfaces: false })).not.toContain('"Node": {');
   });
 
+  it('does not copy an interface description onto the implementing type', () => {
+    const output = run(SCHEMA);
+    const item = output.slice(output.indexOf('"InventoryItem"'), output.indexOf('"Node"'));
+
+    expect(output).toContain('"id": "Stable, opaque identifier."');
+    expect(item).toContain('"reorderLevel"');
+    expect(item).not.toContain('"id"');
+  });
+
   it('excludes input objects by default and can include them', () => {
     expect(run(SCHEMA)).not.toContain('ItemFilter');
 
