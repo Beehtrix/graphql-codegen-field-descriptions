@@ -1,0 +1,4 @@
+{
+  "exports": false,
+  "extra": "## Exports\n\n- `@cubicecho/graphql-codegen-field-descriptions`: codegen loads the plugin from here by name. The options type is the export to import yourself. Every option is documented in `dist/esm/index.d.ts`.\n- `@cubicecho/graphql-codegen-field-descriptions/package.json`: the manifest."
+}
